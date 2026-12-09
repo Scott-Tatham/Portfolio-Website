@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
 
   <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <ServiceWorkerAssetsManifest>service-worker-assets.js</ServiceWorkerAssetsManifest>
@@ -10,7 +10,7 @@
     <PublishTrimmed>true</PublishTrimmed>
     <TrimMode>full</TrimMode>
     <RunAOTCompilation>false</RunAOTCompilation>
-    <BlazorCacheBootResources>false</BlazorCacheBootResources>
+    <WasmApplicationEnvironmentName>Staging</WasmApplicationEnvironmentName>
     <WasmEnableStreamingResponse>true</WasmEnableStreamingResponse>
     <EmccInitialHeapSize>16777216</EmccInitialHeapSize>
     <EmccMaximumHeapSize>268435456</EmccMaximumHeapSize>
@@ -24,8 +24,13 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="8.0.4" />
-    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="8.0.4" PrivateAssets="all" />
+    <PackageReference Include="BlazorBlueprint.Components" Version="4.2.0" />
+    <PackageReference Include="BlazorBlueprint.Icons.Lucide" Version="2.0.2" />
+    <PackageReference Include="Microsoft.AspNetCore.App.Internal.Assets" Version="10.0.16" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.16" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="10.0.16" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.NET.ILLink.Tasks" Version="10.0.16" />
+    <PackageReference Include="Microsoft.NET.Sdk.WebAssembly.Pack" Version="10.0.16" />
   </ItemGroup>
 
   <ItemGroup>
@@ -33,6 +38,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Folder Include="Components\" />
     <Folder Include="wwwroot\fonts\" />
     <Folder Include="wwwroot\images\projects\battle-forge-hero\" />
     <Folder Include="wwwroot\images\projects\untitled-game\" />
